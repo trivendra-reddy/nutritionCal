@@ -1,8 +1,12 @@
 package com.protein.calculator.service;
 
+import com.protein.calculator.model.FoodItem;
+import com.protein.calculator.model.FoodRecommendation;
 import com.protein.calculator.model.ProteinRequest;
 import com.protein.calculator.model.ProteinResult;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 public class ProteinCalculatorService {
@@ -31,6 +35,7 @@ public class ProteinCalculatorService {
         result.setActivityLevel(request.getActivityLevel());
         result.setGoal(request.getGoal());
         result.setExplanation(buildExplanation(request, ageGroup));
+        result.setFoodRecommendation(getFoodRecommendation(request.getGoal()));
 
         return result;
     }
@@ -97,5 +102,103 @@ public class ProteinCalculatorService {
         sb.append("further shape your daily protein needs.");
 
         return sb.toString();
+    }
+
+    private FoodRecommendation getFoodRecommendation(String goal) {
+        return switch (goal.toLowerCase()) {
+            case "lose_weight" -> new FoodRecommendation(
+                List.of(
+                    new FoodItem("Greek Yogurt (Non-fat)", "10g / 100g", "1 cup (200g)", "High protein, low calorie, promotes satiety"),
+                    new FoodItem("Lentils (Dal)", "9g / 100g", "1 cup cooked", "High fiber keeps you full longer"),
+                    new FoodItem("Paneer (Low-fat)", "18g / 100g", "100g serving", "Casein protein for slow digestion"),
+                    new FoodItem("Edamame", "11g / 100g", "1 cup", "Complete protein with fiber"),
+                    new FoodItem("Tofu (Firm)", "8g / 100g", "150g serving", "Low calorie, versatile protein source"),
+                    new FoodItem("Chickpeas", "19g / 100g", "1 cup cooked", "Protein + fiber combo reduces hunger")
+                ),
+                List.of(
+                    new FoodItem("Chicken Breast (Skinless)", "31g / 100g", "150g serving", "Leanest protein, very low fat"),
+                    new FoodItem("Tuna (Canned, in water)", "30g / 100g", "1 can (150g)", "Extremely lean, rich in omega-3"),
+                    new FoodItem("Egg Whites", "11g / 100g", "3 egg whites", "Zero fat, pure protein"),
+                    new FoodItem("Turkey Breast", "29g / 100g", "150g serving", "Low fat, high protein, filling"),
+                    new FoodItem("Cod / White Fish", "20g / 100g", "200g fillet", "Low calorie dense protein"),
+                    new FoodItem("Shrimp", "24g / 100g", "150g serving", "Very low calorie, high protein")
+                ),
+                "Focus on lean, high-volume foods that keep you full. Pair protein with vegetables to maximize satiety while staying in a calorie deficit."
+            );
+
+            case "maintain" -> new FoodRecommendation(
+                List.of(
+                    new FoodItem("Paneer", "18g / 100g", "100g serving", "Balanced protein with healthy fats"),
+                    new FoodItem("Quinoa", "14g / 100g", "1 cup cooked", "Complete protein with all amino acids"),
+                    new FoodItem("Black Beans", "21g / 100g", "1 cup cooked", "Protein + complex carbs for energy"),
+                    new FoodItem("Milk (Full-fat)", "3.4g / 100ml", "2 glasses (500ml)", "Protein with calcium for bone health"),
+                    new FoodItem("Almonds", "21g / 100g", "30g handful", "Protein with heart-healthy fats"),
+                    new FoodItem("Moong Dal", "24g / 100g", "1 cup cooked", "Easy to digest, high protein legume")
+                ),
+                List.of(
+                    new FoodItem("Whole Eggs", "13g / 100g", "2 large eggs", "Perfect amino acid profile"),
+                    new FoodItem("Salmon", "25g / 100g", "150g fillet", "Protein + omega-3 for overall health"),
+                    new FoodItem("Chicken Thigh", "26g / 100g", "150g serving", "More flavorful, balanced macros"),
+                    new FoodItem("Greek Yogurt", "10g / 100g", "1 cup (200g)", "Probiotics + protein for gut health"),
+                    new FoodItem("Lean Beef (Sirloin)", "27g / 100g", "120g serving", "Rich in iron, zinc, and B12"),
+                    new FoodItem("Sardines", "25g / 100g", "1 can (100g)", "Omega-3 rich, bone-strengthening")
+                ),
+                "Aim for balanced meals combining protein, complex carbs, and healthy fats. Consistency matters more than perfection — eat a variety of sources."
+            );
+
+            case "gain_muscle" -> new FoodRecommendation(
+                List.of(
+                    new FoodItem("Paneer", "18g / 100g", "200g serving", "Casein protein supports overnight muscle repair"),
+                    new FoodItem("Soybean / Soya Chunks", "52g / 100g", "100g serving", "Highest plant protein — muscle builder"),
+                    new FoodItem("Kidney Beans (Rajma)", "24g / 100g", "1.5 cups cooked", "Protein + carbs for muscle glycogen"),
+                    new FoodItem("Hemp Seeds", "31g / 100g", "3 tbsp", "Complete amino acids for muscle synthesis"),
+                    new FoodItem("Tempeh", "19g / 100g", "150g serving", "Fermented soy, rich in BCAAs"),
+                    new FoodItem("Pumpkin Seeds", "30g / 100g", "50g serving", "Zinc + protein for testosterone and muscle growth")
+                ),
+                List.of(
+                    new FoodItem("Chicken Breast", "31g / 100g", "200g serving", "Gold standard for lean muscle building"),
+                    new FoodItem("Whole Eggs", "13g / 100g", "3-4 eggs", "Leucine-rich for protein synthesis"),
+                    new FoodItem("Cottage Cheese", "11g / 100g", "200g serving", "Slow-digesting casein for overnight recovery"),
+                    new FoodItem("Beef (Lean Mince)", "26g / 100g", "200g serving", "Creatine + protein for strength gains"),
+                    new FoodItem("Whey Protein (Shake)", "80g / 100g", "1 scoop (30g)", "Fast-absorbing post-workout protein"),
+                    new FoodItem("Tuna Steak", "30g / 100g", "200g serving", "High protein, supports muscle anabolism")
+                ),
+                "Consume protein within 30-45 minutes after training for best muscle synthesis. Spread intake evenly across 4-5 meals. Pair with complex carbs to fuel workouts."
+            );
+
+            case "athletic_performance" -> new FoodRecommendation(
+                List.of(
+                    new FoodItem("Soya Chunks", "52g / 100g", "100g serving", "Highest plant protein for athletic recovery"),
+                    new FoodItem("Quinoa", "14g / 100g", "1.5 cups cooked", "Complete protein + carbs for endurance"),
+                    new FoodItem("Greek Yogurt", "10g / 100g", "200g serving", "Fast recovery with probiotics"),
+                    new FoodItem("Chia Seeds", "17g / 100g", "3 tbsp", "Omega-3 reduces exercise inflammation"),
+                    new FoodItem("Lentils", "9g / 100g", "1.5 cups cooked", "Sustained energy + protein"),
+                    new FoodItem("Peanut Butter", "25g / 100g", "3 tbsp", "Quick energy + protein pre-workout")
+                ),
+                List.of(
+                    new FoodItem("Chicken Breast", "31g / 100g", "200g serving", "Lean protein for speed and endurance"),
+                    new FoodItem("Salmon", "25g / 100g", "200g fillet", "Omega-3 fights inflammation, boosts recovery"),
+                    new FoodItem("Whole Eggs", "13g / 100g", "3 eggs", "Complete amino acid profile for performance"),
+                    new FoodItem("Turkey Breast", "29g / 100g", "200g serving", "High protein, low fat — athlete favorite"),
+                    new FoodItem("Beef Liver", "29g / 100g", "150g serving", "Iron + B12 for oxygen transport and stamina"),
+                    new FoodItem("Milk (Chocolate)", "3.4g / 100ml", "500ml", "Post-workout carb+protein recovery drink")
+                ),
+                "Time your protein intake around training sessions — before for fuel, after for recovery. Stay hydrated and include anti-inflammatory foods like salmon and chia seeds."
+            );
+
+            default -> new FoodRecommendation(
+                List.of(
+                    new FoodItem("Paneer", "18g / 100g", "100g serving", "Versatile protein source"),
+                    new FoodItem("Lentils", "9g / 100g", "1 cup cooked", "Plant-based protein staple"),
+                    new FoodItem("Greek Yogurt", "10g / 100g", "200g serving", "Easy daily protein")
+                ),
+                List.of(
+                    new FoodItem("Chicken Breast", "31g / 100g", "150g serving", "Lean protein staple"),
+                    new FoodItem("Eggs", "13g / 100g", "2 eggs", "Versatile complete protein"),
+                    new FoodItem("Fish", "22g / 100g", "150g fillet", "Healthy protein option")
+                ),
+                "Eat a variety of protein sources throughout the day."
+            );
+        };
     }
 }

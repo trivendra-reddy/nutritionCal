@@ -5,320 +5,151 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Protein Intake Calculator</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
       min-height: 100vh;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: center;
-      padding: 20px;
+      padding: 30px 20px 50px;
       color: #e0e0e0;
     }
 
-    .container {
-      width: 100%;
-      max-width: 560px;
-    }
+    .container { width: 100%; max-width: 620px; }
 
-    .header {
-      text-align: center;
-      margin-bottom: 32px;
-    }
-
-    .header .icon {
-      font-size: 48px;
-      margin-bottom: 12px;
-      display: block;
-    }
-
-    .header h1 {
-      font-size: 2rem;
-      font-weight: 700;
-      color: #ffffff;
-      letter-spacing: -0.5px;
-    }
-
-    .header p {
-      margin-top: 8px;
-      font-size: 0.95rem;
-      color: #94a3b8;
-    }
+    .header { text-align: center; margin-bottom: 28px; }
+    .header .icon { font-size: 44px; margin-bottom: 10px; display: block; }
+    .header h1 { font-size: 1.9rem; font-weight: 700; color: #fff; letter-spacing: -0.5px; }
+    .header p { margin-top: 7px; font-size: 0.93rem; color: #94a3b8; }
 
     .card {
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(255,255,255,0.05);
       backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255,255,255,0.1);
       border-radius: 20px;
-      padding: 32px;
+      padding: 28px;
     }
 
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group.full-width { grid-column: 1 / -1; }
 
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .form-group.full-width {
-      grid-column: 1 / -1;
-    }
-
-    label {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: #94a3b8;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
+    label { font-size: 0.8rem; font-weight: 600; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px; }
 
     input, select {
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
       border-radius: 10px;
-      padding: 12px 14px;
-      font-size: 0.95rem;
-      color: #ffffff;
+      padding: 11px 13px;
+      font-size: 0.93rem;
+      color: #fff;
       transition: border-color 0.2s, background 0.2s;
       outline: none;
       width: 100%;
     }
+    input::placeholder { color: #4a5568; }
+    input:focus, select:focus { border-color: #4f9cf9; background: rgba(79,156,249,0.08); }
+    select option { background: #1a1a2e; color: #fff; }
 
-    input::placeholder {
-      color: #4a5568;
-    }
-
-    input:focus, select:focus {
-      border-color: #4f9cf9;
-      background: rgba(79, 156, 249, 0.08);
-    }
-
-    select option {
-      background: #1a1a2e;
-      color: #ffffff;
-    }
-
-    .weight-row {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 8px;
-    }
-
-    .weight-row select {
-      width: 80px;
-      padding: 12px 8px;
-    }
+    .weight-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+    .weight-row select { width: 78px; padding: 11px 8px; }
 
     .btn {
-      width: 100%;
-      margin-top: 24px;
-      padding: 15px;
-      border: none;
-      border-radius: 12px;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      background: linear-gradient(135deg, #4f9cf9, #3b82f6);
-      color: #ffffff;
-      letter-spacing: 0.3px;
+      width: 100%; margin-top: 22px; padding: 14px;
+      border: none; border-radius: 12px; font-size: 1rem; font-weight: 700;
+      cursor: pointer; background: linear-gradient(135deg, #4f9cf9, #3b82f6);
+      color: #fff; letter-spacing: 0.3px;
       transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
-      position: relative;
-      overflow: hidden;
     }
-
-    .btn:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 8px 24px rgba(79, 156, 249, 0.4);
-    }
-
-    .btn:active {
-      transform: translateY(0);
-    }
-
-    .btn:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-      transform: none;
-    }
-
-    .btn .spinner {
-      display: none;
-      width: 18px;
-      height: 18px;
-      border: 2px solid rgba(255,255,255,0.3);
-      border-top-color: #fff;
-      border-radius: 50%;
-      animation: spin 0.7s linear infinite;
-      margin: 0 auto;
-    }
-
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(79,156,249,0.4); }
+    .btn:active { transform: translateY(0); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    .btn .spinner { display: none; width: 18px; height: 18px; border: 2px solid rgba(255,255,255,0.3); border-top-color: #fff; border-radius: 50%; animation: spin 0.7s linear infinite; margin: 0 auto; }
     .btn.loading .btn-text { display: none; }
     .btn.loading .spinner { display: block; }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
+    .error-msg { margin-top: 14px; padding: 11px 15px; background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.3); border-radius: 10px; color: #fca5a5; font-size: 0.87rem; display: none; }
 
-    .error-msg {
-      margin-top: 16px;
-      padding: 12px 16px;
-      background: rgba(239, 68, 68, 0.12);
-      border: 1px solid rgba(239, 68, 68, 0.3);
-      border-radius: 10px;
-      color: #fca5a5;
-      font-size: 0.88rem;
-      display: none;
-    }
+    /* ── Results ── */
+    .result-card { margin-top: 24px; border-radius: 16px; display: none; animation: fadeIn 0.4s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
-    .result-card {
-      margin-top: 28px;
-      background: rgba(79, 156, 249, 0.08);
-      border: 1px solid rgba(79, 156, 249, 0.25);
-      border-radius: 16px;
-      padding: 24px;
-      display: none;
-      animation: fadeIn 0.4s ease;
-    }
+    .section { background: rgba(79,156,249,0.07); border: 1px solid rgba(79,156,249,0.2); border-radius: 14px; padding: 20px; margin-bottom: 14px; }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    .section-label { font-size: 0.75rem; font-weight: 700; color: #4f9cf9; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 14px; }
 
-    .result-header {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: #4f9cf9;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      margin-bottom: 16px;
-    }
+    .main-result { text-align: center; padding: 18px; background: rgba(79,156,249,0.12); border-radius: 12px; margin-bottom: 14px; }
+    .main-result .value { font-size: 3rem; font-weight: 800; color: #fff; line-height: 1; }
+    .main-result .unit { font-size: 0.95rem; color: #94a3b8; margin-top: 4px; }
+    .main-result .lbl { font-size: 0.75rem; color: #4f9cf9; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 5px; font-weight: 600; }
 
-    .main-result {
-      text-align: center;
-      margin-bottom: 20px;
-      padding: 20px;
-      background: rgba(79, 156, 249, 0.1);
-      border-radius: 12px;
-    }
+    .range-row { display: flex; gap: 10px; margin-bottom: 14px; }
+    .range-item { flex: 1; background: rgba(255,255,255,0.05); border-radius: 10px; padding: 11px; text-align: center; }
+    .range-item .val { font-size: 1.35rem; font-weight: 700; color: #fff; }
+    .range-item .lbl { font-size: 0.68rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.4px; margin-top: 2px; }
 
-    .main-result .value {
-      font-size: 3.2rem;
-      font-weight: 800;
-      color: #ffffff;
-      line-height: 1;
-    }
+    .info-rows { display: flex; flex-direction: column; gap: 7px; margin-bottom: 14px; }
+    .info-row { display: flex; justify-content: space-between; font-size: 0.86rem; padding: 7px 11px; background: rgba(255,255,255,0.04); border-radius: 8px; }
+    .info-row .info-label { color: #64748b; }
+    .info-row .info-value { color: #cbd5e1; font-weight: 500; }
 
-    .main-result .unit {
-      font-size: 1rem;
-      color: #94a3b8;
-      margin-top: 4px;
-    }
+    .explanation { font-size: 0.84rem; color: #94a3b8; line-height: 1.6; padding: 11px 13px; background: rgba(255,255,255,0.03); border-left: 3px solid #4f9cf9; border-radius: 0 8px 8px 0; }
 
-    .main-result .label {
-      font-size: 0.78rem;
-      color: #4f9cf9;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      margin-top: 6px;
-      font-weight: 600;
-    }
+    /* ── Food Section ── */
+    .food-section { background: rgba(16, 185, 129, 0.07); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 14px; padding: 20px; margin-bottom: 14px; }
 
-    .range-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
+    .food-header-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; gap: 10px; }
+    .food-section-label { font-size: 0.75rem; font-weight: 700; color: #10b981; text-transform: uppercase; letter-spacing: 0.6px; }
 
-    .range-item {
-      flex: 1;
-      background: rgba(255,255,255,0.05);
-      border-radius: 10px;
-      padding: 12px;
-      text-align: center;
-    }
+    .diet-toggle { display: flex; background: rgba(255,255,255,0.06); border-radius: 10px; padding: 3px; gap: 3px; }
+    .diet-btn { padding: 6px 14px; border: none; border-radius: 8px; font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: background 0.2s, color 0.2s; background: transparent; color: #64748b; }
+    .diet-btn.active { background: #10b981; color: #fff; }
+    .diet-btn.veg-btn.active { background: #16a34a; }
+    .diet-btn.nonveg-btn.active { background: #dc2626; }
 
-    .range-item .val {
-      font-size: 1.4rem;
-      font-weight: 700;
-      color: #ffffff;
-    }
+    .food-list { display: none; }
+    .food-list.active { display: flex; flex-direction: column; gap: 10px; animation: fadeIn 0.25s ease; }
 
-    .range-item .lbl {
-      font-size: 0.72rem;
-      color: #64748b;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      margin-top: 2px;
-    }
-
-    .info-rows {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .info-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.88rem;
-      padding: 8px 12px;
+    .food-card {
       background: rgba(255,255,255,0.04);
-      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 11px;
+      padding: 13px 15px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 10px;
+      align-items: start;
     }
+    .food-card:hover { background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.14); }
 
-    .info-row .info-label {
-      color: #64748b;
-    }
+    .food-dot { width: 10px; height: 10px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; }
+    .veg-dot { background: #16a34a; box-shadow: 0 0 6px rgba(22, 163, 74, 0.5); }
+    .nonveg-dot { background: #dc2626; box-shadow: 0 0 6px rgba(220, 38, 38, 0.5); }
 
-    .info-row .info-value {
-      color: #cbd5e1;
-      font-weight: 500;
-    }
+    .food-info { display: flex; flex-direction: column; gap: 3px; }
+    .food-name { font-size: 0.93rem; font-weight: 600; color: #e2e8f0; }
+    .food-serving { font-size: 0.78rem; color: #64748b; }
+    .food-benefit { font-size: 0.8rem; color: #94a3b8; line-height: 1.4; margin-top: 3px; }
 
-    .explanation {
-      font-size: 0.85rem;
-      color: #94a3b8;
-      line-height: 1.6;
-      padding: 12px;
-      background: rgba(255,255,255,0.03);
-      border-left: 3px solid #4f9cf9;
-      border-radius: 0 8px 8px 0;
-    }
+    .food-protein { text-align: right; flex-shrink: 0; }
+    .food-protein .pval { font-size: 0.95rem; font-weight: 700; color: #34d399; }
+    .food-protein .plbl { font-size: 0.68rem; color: #475569; margin-top: 2px; }
 
-    .tips {
-      margin-top: 16px;
-      font-size: 0.78rem;
-      color: #475569;
-      text-align: center;
-    }
+    .food-tip { margin-top: 14px; font-size: 0.82rem; color: #6ee7b7; line-height: 1.55; padding: 11px 13px; background: rgba(16,185,129,0.07); border-left: 3px solid #10b981; border-radius: 0 8px 8px 0; }
+
+    .tips { font-size: 0.76rem; color: #475569; text-align: center; padding-top: 4px; }
 
     @media (max-width: 480px) {
-      .form-grid {
-        grid-template-columns: 1fr;
-      }
-      .form-group.full-width {
-        grid-column: 1;
-      }
-      .header h1 {
-        font-size: 1.6rem;
-      }
-      .main-result .value {
-        font-size: 2.4rem;
-      }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-group.full-width { grid-column: 1; }
+      .header h1 { font-size: 1.55rem; }
+      .main-result .value { font-size: 2.3rem; }
+      .food-card { grid-template-columns: auto 1fr; }
+      .food-protein { display: none; }
     }
   </style>
 </head>
@@ -327,7 +158,7 @@
     <div class="header">
       <span class="icon">💪</span>
       <h1>Protein Calculator</h1>
-      <p>Find your ideal daily protein intake based on your body and goals</p>
+      <p>Find your ideal daily protein intake + best foods for your goal</p>
     </div>
 
     <div class="card">
@@ -382,45 +213,65 @@
       </form>
 
       <div class="result-card" id="resultCard">
-        <div class="result-header">Your Daily Protein Recommendation</div>
 
-        <div class="main-result">
-          <div class="value" id="resRecommended">—</div>
-          <div class="unit">grams per day</div>
-          <div class="label">Recommended</div>
+        <!-- Protein result section -->
+        <div class="section">
+          <div class="section-label">Your Daily Protein Recommendation</div>
+
+          <div class="main-result">
+            <div class="value" id="resRecommended">—</div>
+            <div class="unit">grams per day</div>
+            <div class="lbl">Recommended</div>
+          </div>
+
+          <div class="range-row">
+            <div class="range-item">
+              <div class="val" id="resMin">—</div>
+              <div class="lbl">Minimum (g/day)</div>
+            </div>
+            <div class="range-item">
+              <div class="val" id="resMax">—</div>
+              <div class="lbl">Maximum (g/day)</div>
+            </div>
+          </div>
+
+          <div class="info-rows">
+            <div class="info-row">
+              <span class="info-label">Age Group</span>
+              <span class="info-value" id="resAgeGroup">—</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Weight (kg)</span>
+              <span class="info-value" id="resWeightKg">—</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Activity Level</span>
+              <span class="info-value" id="resActivity">—</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Goal</span>
+              <span class="info-value" id="resGoal">—</span>
+            </div>
+          </div>
+
+          <div class="explanation" id="resExplanation"></div>
         </div>
 
-        <div class="range-row">
-          <div class="range-item">
-            <div class="val" id="resMin">—</div>
-            <div class="lbl">Minimum (g/day)</div>
+        <!-- Food recommendation section -->
+        <div class="food-section">
+          <div class="food-header-row">
+            <div class="food-section-label">Best Foods For Your Goal</div>
+            <div class="diet-toggle">
+              <button type="button" class="diet-btn veg-btn active" onclick="switchDiet('veg')">🥦 Veg</button>
+              <button type="button" class="diet-btn nonveg-btn" onclick="switchDiet('nonveg')">🍗 Non-Veg</button>
+            </div>
           </div>
-          <div class="range-item">
-            <div class="val" id="resMax">—</div>
-            <div class="lbl">Maximum (g/day)</div>
-          </div>
-        </div>
 
-        <div class="info-rows">
-          <div class="info-row">
-            <span class="info-label">Age Group</span>
-            <span class="info-value" id="resAgeGroup">—</span>
-          </div>
-          <div class="info-row">
-            <span class="info-label">Weight (kg)</span>
-            <span class="info-value" id="resWeightKg">—</span>
-          </div>
-          <div class="info-row">
-            <span class="info-label">Activity Level</span>
-            <span class="info-value" id="resActivity">—</span>
-          </div>
-          <div class="info-row">
-            <span class="info-label">Goal</span>
-            <span class="info-value" id="resGoal">—</span>
-          </div>
-        </div>
+          <div class="food-list active" id="vegList"></div>
+          <div class="food-list" id="nonvegList"></div>
 
-        <div class="explanation" id="resExplanation"></div>
+          <div class="food-tip" id="foodTip"></div>
+        </div>
 
         <div class="tips">Based on peer-reviewed nutritional science. Consult a healthcare professional for personalized advice.</div>
       </div>
@@ -439,9 +290,7 @@
       resultCard.style.display = 'none';
     }
 
-    function hideError() {
-      errorMsg.style.display = 'none';
-    }
+    function hideError() { errorMsg.style.display = 'none'; }
 
     function setLoading(loading) {
       btn.disabled = loading;
@@ -449,24 +298,44 @@
     }
 
     function formatActivity(level) {
-      const map = {
-        sedentary: 'Sedentary',
-        light: 'Lightly Active',
-        moderate: 'Moderately Active',
-        active: 'Active',
-        very_active: 'Very Active'
-      };
+      const map = { sedentary: 'Sedentary', light: 'Lightly Active', moderate: 'Moderately Active', active: 'Active', very_active: 'Very Active' };
       return map[level] || level;
     }
 
     function formatGoal(goal) {
-      const map = {
-        lose_weight: 'Lose Weight',
-        maintain: 'Maintain Weight',
-        gain_muscle: 'Gain Muscle',
-        athletic_performance: 'Athletic Performance'
-      };
+      const map = { lose_weight: 'Lose Weight', maintain: 'Maintain Weight', gain_muscle: 'Gain Muscle', athletic_performance: 'Athletic Performance' };
       return map[goal] || goal;
+    }
+
+    function switchDiet(type) {
+      document.querySelectorAll('.diet-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.food-list').forEach(l => l.classList.remove('active'));
+      if (type === 'veg') {
+        document.querySelector('.veg-btn').classList.add('active');
+        document.getElementById('vegList').classList.add('active');
+      } else {
+        document.querySelector('.nonveg-btn').classList.add('active');
+        document.getElementById('nonvegList').classList.add('active');
+      }
+    }
+
+    function buildFoodCard(item, isVeg) {
+      const dotClass = isVeg ? 'veg-dot' : 'nonveg-dot';
+      const proteinNum = item.proteinPer100g.split('g')[0];
+      return `
+        <div class="food-card">
+          <div class="food-dot ${dotClass}"></div>
+          <div class="food-info">
+            <div class="food-name">${item.name}</div>
+            <div class="food-serving">Serving: ${item.serving}</div>
+            <div class="food-benefit">${item.benefit}</div>
+          </div>
+          <div class="food-protein">
+            <div class="pval">${item.proteinPer100g.replace('/ 100g','').trim()}</div>
+            <div class="plbl">protein</div>
+          </div>
+        </div>
+      `;
     }
 
     form.addEventListener('submit', async (e) => {
@@ -508,6 +377,16 @@
         document.getElementById('resActivity').textContent = formatActivity(data.activityLevel);
         document.getElementById('resGoal').textContent = formatGoal(data.goal);
         document.getElementById('resExplanation').textContent = data.explanation;
+
+        const rec = data.foodRecommendation;
+        const vegList = document.getElementById('vegList');
+        const nonvegList = document.getElementById('nonvegList');
+
+        vegList.innerHTML = rec.vegetarian.map(f => buildFoodCard(f, true)).join('');
+        nonvegList.innerHTML = rec.nonVegetarian.map(f => buildFoodCard(f, false)).join('');
+        document.getElementById('foodTip').textContent = rec.tip;
+
+        switchDiet('veg');
 
         resultCard.style.display = 'block';
         resultCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });

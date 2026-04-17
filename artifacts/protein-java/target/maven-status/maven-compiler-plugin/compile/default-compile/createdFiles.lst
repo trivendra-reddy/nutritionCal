@@ -1,5 +1,7 @@
 com/protein/calculator/service/ProteinCalculatorService.class
 com/protein/calculator/model/ProteinRequest.class
 com/protein/calculator/controller/ProteinController.class
+com/protein/calculator/model/FoodItem.class
 com/protein/calculator/model/ProteinResult.class
+com/protein/calculator/model/FoodRecommendation.class
 com/protein/calculator/ProteinCalculatorApplication.class

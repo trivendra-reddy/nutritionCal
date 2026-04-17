@@ -1,5 +1,7 @@
 /home/runner/workspace/artifacts/protein-java/src/main/java/com/protein/calculator/service/ProteinCalculatorService.java
 /home/runner/workspace/artifacts/protein-java/src/main/java/com/protein/calculator/ProteinCalculatorApplication.java
+/home/runner/workspace/artifacts/protein-java/src/main/java/com/protein/calculator/model/FoodRecommendation.java
 /home/runner/workspace/artifacts/protein-java/src/main/java/com/protein/calculator/model/ProteinRequest.java
+/home/runner/workspace/artifacts/protein-java/src/main/java/com/protein/calculator/model/FoodItem.java
 /home/runner/workspace/artifacts/protein-java/src/main/java/com/protein/calculator/model/ProteinResult.java
 /home/runner/workspace/artifacts/protein-java/src/main/java/com/protein/calculator/controller/ProteinController.java

@@ -11,6 +11,7 @@ public class ProteinResult {
     private String activityLevel;
     private String goal;
     private String explanation;
+    private FoodRecommendation foodRecommendation;
 
     public double getMinProtein() { return minProtein; }
     public void setMinProtein(double minProtein) { this.minProtein = minProtein; }
@@ -38,4 +39,7 @@ public class ProteinResult {
 
     public String getExplanation() { return explanation; }
     public void setExplanation(String explanation) { this.explanation = explanation; }
+
+    public FoodRecommendation getFoodRecommendation() { return foodRecommendation; }
+    public void setFoodRecommendation(FoodRecommendation foodRecommendation) { this.foodRecommendation = foodRecommendation; }
 }
